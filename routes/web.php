@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\AdminController;
 use App\Models\Room;
 
-// Главная страница — каталог помещений
+// Главная страница
 Route::get('/', function () {
     $rooms = Room::all();
     return view('welcome', compact('rooms'));
@@ -20,16 +24,21 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-// Заглушки для следующих этапов
-Route::get('/dashboard', function () {
-    return 'Личный кабинет (реализуем на этапе 3)';
-})->name('dashboard')->middleware('auth');
+// Личный кабинет
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware('auth');
 
-Route::get('/admin', function () {
-    return 'Панель администратора (реализуем на этапе 3)';
-})->name('admin.dashboard')->middleware('auth');
+// Бронирования
+Route::middleware('auth')->group(function () {
+    Route::get('/bookings/create/{room}', [BookingController::class, 'create'])->name('bookings.create');
+    Route::post('/bookings/store/{room}', [BookingController::class, 'store'])->name('bookings.store');
+    
+    // Отзывы
+    Route::get('/reviews/create/{booking}', [ReviewController::class, 'create'])->name('reviews.create');
+    Route::post('/reviews/store/{booking}', [ReviewController::class, 'store'])->name('reviews.store');
+});
 
-// Заглушка для кнопки "Забронировать"
-Route::get('/bookings/create/{room}', function ($roomId) {
-    return "Форма бронирования помещения #{$roomId} (реализуем на этапе 3)";
-})->name('bookings.create')->middleware('auth');
+// Админ-панель
+Route::middleware('auth')->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::post('/admin/bookings/{id}/status', [AdminController::class, 'updateStatus'])->name('admin.updateStatus');
+});

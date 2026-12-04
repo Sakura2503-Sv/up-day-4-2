@@ -6,12 +6,12 @@
     <title>@yield('title', 'Портал «Конференции.РФ»')</title>
     <link href="{{ asset('bootstrap/bootstrap.css') }}" rel="stylesheet">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="bg-light d-flex flex-column min-vh-100">
 
     <!-- Навбар -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ url('/') }}">🏛️ Конференции.РФ</a>
+            <a class="navbar-brand fw-bold" href="{{ url('/') }}">Конференции.РФ</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -69,7 +69,7 @@
     </main>
 
     <!-- Подвал -->
-    <footer class="text-white py-3 mt-auto">
+    <footer class="bg-dark text-white py-3 mt-auto">
         <div class="container text-center">
             <small>© 2026 Портал «Конференции.РФ» — бронирование помещений для конференций</small>
         </div>
